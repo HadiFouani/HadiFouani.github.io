@@ -15,7 +15,7 @@ function applyTheme(theme) {
   document.querySelectorAll("[data-logo-light][data-logo-dark]").forEach(logo => {
     logo.src = isDark ? logo.dataset.logoDark : logo.dataset.logoLight;
   });
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#0c1016" : "#f6f8fb");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#0a1020" : "#f2f5ff");
   const logoSource = `assets/logo-astra-${isDark ? "dark" : "light"}.svg`;
   document.getElementById("brand-logo")?.setAttribute("src", logoSource);
   document.querySelector('link[rel="icon"]')?.setAttribute("href", `${logoSource}?v=2`);
@@ -299,6 +299,45 @@ reducedMotion.addEventListener("change", () => {
     revealTargets.forEach(target => target.classList.remove("reveal-pending"));
   }
 });
+
+// Subtle card lighting and tilt are enabled only for precise hover input.
+const cardMotionMedia = window.matchMedia("(hover: hover) and (pointer: fine)");
+const motionCards = Array.from(document.querySelectorAll(".experience-slide, .project-card"));
+const cardMotionResets = [];
+motionCards.forEach(card => {
+  let motionFrame = null;
+  let pointerPosition = null;
+  card.classList.add("has-card-motion");
+  function resetMotion() {
+    if (motionFrame !== null) cancelAnimationFrame(motionFrame);
+    motionFrame = null;
+    pointerPosition = null;
+    ["--tilt-x", "--tilt-y", "--pointer-x", "--pointer-y"].forEach(property => card.style.removeProperty(property));
+  }
+  cardMotionResets.push(resetMotion);
+  card.addEventListener("pointermove", event => {
+    if (reducedMotion.matches || !cardMotionMedia.matches || event.pointerType === "touch" || event.buttons) return;
+    pointerPosition = { x: event.clientX, y: event.clientY };
+    if (motionFrame !== null) return;
+    motionFrame = requestAnimationFrame(() => {
+      motionFrame = null;
+      if (!pointerPosition) return;
+      const bounds = card.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const x = Math.max(0, Math.min(1, (pointerPosition.x - bounds.left) / bounds.width));
+      const y = Math.max(0, Math.min(1, (pointerPosition.y - bounds.top) / bounds.height));
+      card.style.setProperty("--pointer-x", `${x * 100}%`);
+      card.style.setProperty("--pointer-y", `${y * 100}%`);
+      card.style.setProperty("--tilt-x", `${(0.5 - y) * 2}deg`);
+      card.style.setProperty("--tilt-y", `${(x - 0.5) * 2}deg`);
+    });
+  }, { passive: true });
+  ["pointerleave", "pointercancel", "pointerdown"].forEach(type => card.addEventListener(type, resetMotion, { passive: true }));
+});
+function resetAllCardMotion() { cardMotionResets.forEach(reset => reset()); }
+cardMotionMedia.addEventListener("change", resetAllCardMotion);
+reducedMotion.addEventListener("change", resetAllCardMotion);
+window.addEventListener("blur", resetAllCardMotion);
 
 // A soft response to clicks; keyboard activation keeps its native focus feedback.
 document.querySelectorAll(".button, .theme-option, .project-filters button").forEach(control => {

@@ -13,9 +13,14 @@ assets/        Per aspera ad astra logo/favicon and future images (see assets/RE
 
 Open `index.html` in a browser to preview locally. No build or dependencies required.
 
-The design combines a midnight-blue research notebook aesthetic, blue and mint accents,
+The design combines midnight-blue surfaces, electric iris and teal accents,
 a paired study track, three grouped interests, a compact career timeline, and generous
 typography in the overview. Every page load starts with the system appearance.
+Each theme uses eight base UI colors: page, surface, text, secondary text, border,
+iris, teal, and selected surface. The sidebar reuses the page color; hover surfaces
+reuse the selected surface; buttons use iris; decorative strokes use secondary text.
+Shadows, gradients, and glows derive from these colors rather than adding new hues.
+Institution colors and all logo assets are independent of this palette cleanup.
 The study track includes engineering degrees at Télécom Paris and USJ, plus M2/MPRI
 at IP Paris. The career timeline shows the internship start years: 2023, 2026, 2026.
 The sun, moon, and monitor buttons select Light, Dark, and System for the current
@@ -28,7 +33,13 @@ The sidebar arrow switches between the full sidebar and an icon rail on desktop;
 the choice is saved locally. On mobile the arrow hides or shows the navigation rows.
 Projects can be filtered by topic; native expandable details work without JavaScript. Scroll reveals,
 reading progress, click ripples, and hover responses are progressive enhancements.
-Reduced motion disables visual animation.
+The page uses one viewport-wide ambient gradient behind the content, avoiding seams
+at the content gutters. The overview has an animated name gradient and staggered
+entrance motion. Experience and project cards have subtle gradient edges, pointer
+lighting, and a one-degree tilt on precise hover devices. Pointer motion resets on
+touch/drag, pointer leave, loss of focus, and changes to input or motion preferences.
+Reduced motion disables visual animation and tilt. Logo assets retain their existing
+shapes and colors; CSS-masked company wordmarks follow the new theme tokens.
 
 ## Edit education and courses
 
