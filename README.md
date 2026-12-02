@@ -38,11 +38,10 @@ institution, a brief summary, and an official program link. Summaries are paraph
 from the linked program descriptions. The previous personal introduction and badges
 have been removed from this section.
 
-Each entry has a native `<details class="course-disclosure">` for Courses. Add a
+MPRI and Télécom Paris have a native `<details class="course-disclosure">` for Courses. Add a
 `<li><span>Course name</span></li>` inside its `.course-list`; an optional
 `<a class="course-project-link" href="#project-id">Project name</a>` can follow the
-course name within that same list item. For USJ, replace `.courses-pending` with a
-`<ul class="course-list">` when ready.
+course name within that same list item.
 
 MPRI's Solving optimisation problems with search heuristics links to `#project-evolutionary`, and Télécom Paris's
 Formal verification links to `#project-tol`. MPRI also lists Reinforcement learning
@@ -56,7 +55,7 @@ algorithms (bootstrapping in circuits), foundations of network models (stochasti
 shortest paths), parameterized algorithms and complexity (undirected Hamiltonicity),
 and probability and algorithmic applications (the Johnson-Lindenstrauss lemma).
 These `.course-paper-link` links point to the papers, rather than presentation files.
-USJ courses are left for the owner to add.
+USJ has no Courses dropdown.
 
 The approved "Per aspera ad astra" logo is used for both the brand and browser favicon.
 `assets/logo-astra-dark.svg` uses off-white (#f0f3f8) and mint (#9de4cf).
@@ -80,16 +79,30 @@ in the page. The supplied CV was used for content, not copied to public assets.
 
 ## Edit readings
 
-Find `id="readings"` in `index.html`. Each book or paper is one clearly spaced
-`<article class="reading-entry">` block. Duplicate or delete a block to add or
-remove a reading. Edit its category, title (`<cite>`), optional author, and description
-(`p`). The six entries include your five selections and the TOL paper from your CV.
-Descriptions are brief topic labels, not claims that you finished a reading.
+The combined Interests & readings section is `id="research"` in `index.html`.
+The legacy `#readings` anchor still leads here. Readings are grouped into books
+and research articles; each `.reading-entry` has a linked title, a
+`data-reading-kind` (`book` or `article`), and space-separated `data-reading-topics`.
+Copy an entry in the appropriate `.reading-group` to add a reading. Topic keys
+match the `data-reading-topic` filter buttons. A reading can have multiple topics.
+Use the same keys on its tag buttons and on relevant `data-interest-topics` details.
+
+Topic and format filters combine. Selecting a topic also reveals and expands the
+matching interests. Clicking a tag on a reading or interest selects that topic;
+Clear filters restores everything. Without JavaScript, the full library and native
+interest disclosures remain available. No author names or dates are displayed.
+The library includes the 40 entries supplied in the spreadsheet and the DeBERTaV3
+article: 21 books and 20 research articles.
 
 ## Experience carousel
 
 Section 03 contains three internship slides: Devoteam, Inria, and Africell Group.
-Add details at each slide's TODO in `index.html`. Native horizontal scrolling supports
+Click a company card to replace the logo with its details; click again to restore
+the company mark. No visible toggle labels are shown. The native disclosure also works
+with Enter/Space and without JavaScript; Escape closes an open disclosure when
+JavaScript is enabled. Edit each `.experience-detail-copy` in `index.html` to expand
+the descriptions. Africell currently has only the role summary.
+Native horizontal scrolling supports
 trackpad and touch gestures, with scroll snapping, dots, and previous/next buttons.
 Focus the carousel for Left/Right and Home/End keys. Reduced-motion preferences
 disable animated navigation. No autoplay or play button is used. Company wordmarks

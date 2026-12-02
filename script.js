@@ -139,9 +139,90 @@ document.querySelectorAll(".course-project-link").forEach(link => link.addEventL
   if (target?.hidden) setProjectFilter("all");
 }));
 
+const readingSection = document.getElementById("research");
+if (readingSection) {
+  const topicButtons = Array.from(readingSection.querySelectorAll("[data-reading-topic]"));
+  const typeButtons = Array.from(readingSection.querySelectorAll("[data-reading-type]"));
+  const readings = Array.from(readingSection.querySelectorAll("[data-reading-kind]"));
+  const interests = Array.from(readingSection.querySelectorAll("[data-interest-topics]"));
+  const reset = document.getElementById("reading-reset");
+  let topic = "all";
+  let type = "all";
+  const hasTopic = (value) => topic === "all" || value.split(" ").includes(topic);
+
+  function filterReadings(topicChanged = false) {
+    topicButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.readingTopic === topic)));
+    typeButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.readingType === type)));
+    readings.forEach(entry => {
+      entry.hidden = !hasTopic(entry.dataset.readingTopics) || (type !== "all" && entry.dataset.readingKind !== type);
+    });
+    interests.forEach(interest => {
+      interest.hidden = !hasTopic(interest.dataset.interestTopics);
+      if (topicChanged) interest.open = topic !== "all" && !interest.hidden;
+    });
+    const counts = { book: 0, article: 0 };
+    readings.filter(entry => !entry.hidden).forEach(entry => counts[entry.dataset.readingKind]++);
+    readingSection.querySelectorAll("[data-reading-group]").forEach(group => {
+      const count = counts[group.dataset.readingGroup];
+      group.hidden = count === 0;
+      group.querySelector(".reading-group-count").textContent = String(count);
+    });
+    const topicLabel = topicButtons.find(button => button.dataset.readingTopic === topic).textContent;
+    document.getElementById("interest-context").textContent = topic === "all" ? "Across the topics I explore" : `Exploring ${topicLabel}`;
+    document.getElementById("reading-status").textContent = `${counts.book} ${counts.book === 1 ? "book" : "books"} · ${counts.article} research ${counts.article === 1 ? "article" : "articles"}${topic === "all" ? "" : ` on ${topicLabel}`}`;
+    document.getElementById("reading-empty").hidden = counts.book + counts.article > 0;
+    reset.hidden = topic === "all" && type === "all";
+    queueNavigationUpdate();
+  }
+  readingSection.querySelector(".reading-controls").hidden = false;
+  topicButtons.forEach(button => {
+    button.disabled = false;
+    button.addEventListener("click", () => {
+      topic = button.dataset.readingTopic;
+      filterReadings(true);
+      // Tags within the library bring the matching interests into view.
+      if (!button.closest(".reading-controls")) {
+        document.querySelector(".interests-heading").scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
+      }
+    });
+  });
+  typeButtons.forEach(button => button.addEventListener("click", () => {
+    type = button.dataset.readingType;
+    filterReadings();
+  }));
+  reset.addEventListener("click", () => {
+    topic = "all";
+    type = "all";
+    filterReadings(true);
+    topicButtons[0].focus({ preventScroll: true });
+  });
+  filterReadings();
+}
+
 const experienceTrack = document.getElementById("experience-track");
 if (experienceTrack) {
   const slides = Array.from(experienceTrack.children);
+  slides.forEach(slide => {
+    const detail = slide.querySelector(".experience-detail");
+    if (!detail) return;
+    slide.classList.add("is-clickable");
+    let pointerStart;
+    slide.addEventListener("pointerdown", event => {
+      pointerStart = { x: event.clientX, y: event.clientY };
+    });
+    slide.addEventListener("click", event => {
+      if (event.target.closest("summary, a, button")) return;
+      if (pointerStart && Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) > 10) return;
+      if (window.getSelection()?.toString()) return;
+      detail.open = !detail.open;
+    });
+    detail.addEventListener("keydown", event => {
+      if (event.key === "Escape" && detail.open) {
+        detail.open = false;
+        detail.querySelector("summary").focus({ preventScroll: true });
+      }
+    });
+  });
   const dots = Array.from(document.querySelectorAll("[data-experience-slide]"));
   const arrows = Array.from(document.querySelectorAll("[data-experience-step]"));
   const status = document.getElementById("experience-status");
@@ -188,7 +269,7 @@ if (experienceTrack) {
 }
 
 // Content is visible by default; animation is a progressive enhancement.
-const revealTargets = document.querySelectorAll(".section-heading, .education-entry, .work-card, .project-card, .experience-row, .interest-list, .reading-entry");
+const revealTargets = document.querySelectorAll(".section-heading, .education-entry, .work-card, .project-card, .experience-row");
 let revealObserver;
 if ("IntersectionObserver" in window && !reducedMotion.matches) {
   revealObserver = new IntersectionObserver(entries => {
