@@ -2,10 +2,9 @@
 
 const themeControls = document.getElementById("theme-controls");
 const themeButtons = Array.from(document.querySelectorAll("[data-theme-choice]"));
-const themeStorageKey = "portfolio-theme";
 const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let currentTheme = document.documentElement.dataset.theme || "system";
+let currentTheme = "system";
 
 function applyTheme(theme) {
   currentTheme = theme;
@@ -21,19 +20,33 @@ function applyTheme(theme) {
   document.getElementById("brand-logo")?.setAttribute("src", logoSource);
   document.querySelector('link[rel="icon"]')?.setAttribute("href", `${logoSource}?v=2`);
 }
-try {
-  const saved = localStorage.getItem(themeStorageKey);
-  if (["light", "dark", "system"].includes(saved)) currentTheme = saved;
-} catch { /* Appearance works without persistent storage. */ }
 applyTheme(currentTheme);
 if (themeControls) themeControls.hidden = false;
 themeButtons.forEach(button => button.addEventListener("click", () => {
   applyTheme(button.dataset.themeChoice);
-  try { localStorage.setItem(themeStorageKey, currentTheme); }
-  catch { /* The choice remains active for this visit. */ }
 }));
 systemTheme.addEventListener("change", () => {
   if (currentTheme === "system") applyTheme("system");
+});
+
+document.querySelectorAll(".cv-picker").forEach(picker => {
+  picker.querySelector("summary").addEventListener("click", () => {
+    if (!mobileNavigation.matches && sidebarCollapsed) {
+      sidebarCollapsed = false;
+      applySidebarState();
+      updateNavOffset();
+      queueNavigationUpdate();
+    }
+  });
+  document.addEventListener("click", event => {
+    if (picker.open && !picker.contains(event.target)) picker.open = false;
+  });
+  picker.addEventListener("keydown", event => {
+    if (event.key === "Escape" && picker.open) {
+      picker.open = false;
+      picker.querySelector("summary").focus();
+    }
+  });
 });
 
 const sidebarToggle = document.getElementById("sidebar-toggle");
@@ -76,9 +89,10 @@ if (sidebarToggle) {
   });
 }
 
-const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+const navLinks = Array.from(document.querySelectorAll("a.nav-link"));
 navLinks.forEach(link => { link.title = link.querySelector(".nav-label").textContent; });
-const sections = navLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+const sectionNavLinks = navLinks.filter(link => link.getAttribute("href").startsWith("#"));
+const sections = sectionNavLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
 const sidebar = document.querySelector(".sidebar");
 const progress = document.querySelector(".scroll-progress");
 let scrollQueued = false;
@@ -96,7 +110,7 @@ function updateNavigation() {
   }
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   if (window.scrollY >= scrollable - 5) current = sections[sections.length - 1];
-  navLinks.forEach(link => {
+  sectionNavLinks.forEach(link => {
     const active = current && link.getAttribute("href") === `#${current.id}`;
     link.classList.toggle("active", Boolean(active));
     if (active) link.setAttribute("aria-current", "location");
@@ -144,21 +158,16 @@ if (readingSection) {
   const topicButtons = Array.from(readingSection.querySelectorAll("[data-reading-topic]"));
   const typeButtons = Array.from(readingSection.querySelectorAll("[data-reading-type]"));
   const readings = Array.from(readingSection.querySelectorAll("[data-reading-kind]"));
-  const interests = Array.from(readingSection.querySelectorAll("[data-interest-topics]"));
   const reset = document.getElementById("reading-reset");
   let topic = "all";
   let type = "all";
   const hasTopic = (value) => topic === "all" || value.split(" ").includes(topic);
 
-  function filterReadings(topicChanged = false) {
+  function filterReadings() {
     topicButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.readingTopic === topic)));
     typeButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.readingType === type)));
     readings.forEach(entry => {
       entry.hidden = !hasTopic(entry.dataset.readingTopics) || (type !== "all" && entry.dataset.readingKind !== type);
-    });
-    interests.forEach(interest => {
-      interest.hidden = !hasTopic(interest.dataset.interestTopics);
-      if (topicChanged) interest.open = topic !== "all" && !interest.hidden;
     });
     const counts = { book: 0, article: 0 };
     readings.filter(entry => !entry.hidden).forEach(entry => counts[entry.dataset.readingKind]++);
@@ -168,7 +177,6 @@ if (readingSection) {
       group.querySelector(".reading-group-count").textContent = String(count);
     });
     const topicLabel = topicButtons.find(button => button.dataset.readingTopic === topic).textContent;
-    document.getElementById("interest-context").textContent = topic === "all" ? "Across the topics I explore" : `Exploring ${topicLabel}`;
     document.getElementById("reading-status").textContent = `${counts.book} ${counts.book === 1 ? "book" : "books"} · ${counts.article} research ${counts.article === 1 ? "article" : "articles"}${topic === "all" ? "" : ` on ${topicLabel}`}`;
     document.getElementById("reading-empty").hidden = counts.book + counts.article > 0;
     reset.hidden = topic === "all" && type === "all";
@@ -179,10 +187,10 @@ if (readingSection) {
     button.disabled = false;
     button.addEventListener("click", () => {
       topic = button.dataset.readingTopic;
-      filterReadings(true);
-      // Tags within the library bring the matching interests into view.
+      filterReadings();
+      // Bring the active filters into view when selecting a tag on a reading.
       if (!button.closest(".reading-controls")) {
-        document.querySelector(".interests-heading").scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
+        readingSection.querySelector(".reading-controls").scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
       }
     });
   });
@@ -193,7 +201,7 @@ if (readingSection) {
   reset.addEventListener("click", () => {
     topic = "all";
     type = "all";
-    filterReadings(true);
+    filterReadings();
     topicButtons[0].focus({ preventScroll: true });
   });
   filterReadings();

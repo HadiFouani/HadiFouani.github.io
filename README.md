@@ -15,12 +15,11 @@ Open `index.html` in a browser to preview locally. No build or dependencies requ
 
 The design combines a midnight-blue research notebook aesthetic, blue and mint accents,
 a paired study track, three grouped interests, a compact career timeline, and generous
-typography in the overview. Dark is the first-visit default.
+typography in the overview. Every page load starts with the system appearance.
 The study track includes engineering degrees at Télécom Paris and USJ, plus M2/MPRI
 at IP Paris. The career timeline shows the internship start years: 2023, 2026, 2026.
-The sun, moon, and monitor buttons select Light, Dark, and System and remember the choice when storage is
-available. Set `data-theme` on `<html>` to change the first-visit default, or remove it
-to use the system preference. Saved visitor preferences take precedence.
+The sun, moon, and monitor buttons select Light, Dark, and System for the current
+visit. Reloading returns to System, following the visitor's operating system colors.
 
 Edit content in `index.html`, theme tokens at the top of `style.css`, and interactions
 in `script.js`. Navigation follows scrolling. The layout adapts to a compact top
@@ -79,18 +78,22 @@ in the page. The supplied CV was used for content, not copied to public assets.
 
 ## Edit readings
 
-The combined Interests & readings section is `id="research"` in `index.html`.
-The legacy `#readings` anchor still leads here. Readings are grouped into books
-and research articles; each `.reading-entry` has a linked title, a
+The Readings section is `id="research"` in `index.html`. Interests are consolidated
+in the overview under Algorithms & optimization, Probability & statistics, and
+Machine learning & AI.
+The legacy `#readings` anchor still leads here. Books and research articles each
+have an independently collapsible heading, collapsed by default. These native
+disclosures also work without JavaScript and keep their state when filters change.
+Each `.reading-entry` has a linked title, a
 `data-reading-kind` (`book` or `article`), and space-separated `data-reading-topics`.
 Copy an entry in the appropriate `.reading-group` to add a reading. Topic keys
 match the `data-reading-topic` filter buttons. A reading can have multiple topics.
-Use the same keys on its tag buttons and on relevant `data-interest-topics` details.
+Use the same keys on its tag buttons.
 
-Topic and format filters combine. Selecting a topic also reveals and expands the
-matching interests. Clicking a tag on a reading or interest selects that topic;
-Clear filters restores everything. Without JavaScript, the full library and native
-interest disclosures remain available. No author names or dates are displayed.
+Topic and format filters combine. Clicking a tag on a reading selects that topic;
+Clear filters restores everything. Without JavaScript, the full library remains
+available through the native Books and Research articles disclosures.
+No author names or dates are displayed.
 The library includes the 40 entries supplied in the spreadsheet and the DeBERTaV3
 article: 21 books and 20 research articles.
 
@@ -107,3 +110,19 @@ trackpad and touch gestures, with scroll snapping, dots, and previous/next butto
 Focus the carousel for Left/Right and Home/End keys. Reduced-motion preferences
 disable animated navigation. No autoplay or play button is used. Company wordmarks
 follow the active theme using CSS masks; sources are listed in `assets/README.md`.
+
+## Beyond research
+
+`beyond-research.html` is an empty page using the same sidebar, theme controls,
+stylesheet, and script as the portfolio. It is linked only from the sidebar as
+item 07, after Contact (06). Add future content inside its main section.
+
+## CV placement
+
+The sidebar has a CV dropdown with English and French options on both pages.
+Both are disabled until the intended PDFs are supplied.
+Save them as `assets/Hadi-Fouani-CV-EN.pdf` and `assets/Hadi-Fouani-CV-FR.pdf`.
+Replace each disabled `.cv-option` button with an anchor pointing to its PDF, keeping
+the language label and using `target="_blank"`, `rel="noopener noreferrer"`,
+`type="application/pdf"`, and the appropriate `hreflang`. Set the small label to
+`PDF` once enabled. The dropdown supports keyboard navigation and Escape to close.
