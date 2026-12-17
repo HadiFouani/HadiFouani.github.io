@@ -116,6 +116,15 @@ the company mark. No visible toggle labels are shown. The native disclosure also
 with Enter/Space and without JavaScript; Escape closes an open disclosure when
 JavaScript is enabled. Edit each `.experience-detail-copy` in `index.html` to expand
 the descriptions. Africell currently has only the role summary.
+The Devoteam disclosure covers the ongoing LexIA research: GraphRAG-based regulatory
+auditing, AI agent evaluation, and adaptive audit planning. Its contributions and
+results follow the supplied experience notes. It contains no attachments or resource
+links, and its controlled evaluation is not presented as a general performance gain.
+The Inria disclosure includes its research objective, contributions, results, method
+tags, GitHub repository, and the original internship report at
+`assets/reports/inria-cell-regulation-report.pdf`. Update the PDF and card together
+when revising the public report. Its convergence statement is for fixed finite time
+horizons under the model assumptions; it is not a long-time switching guarantee.
 Native horizontal scrolling supports
 trackpad and touch gestures, with scroll snapping, dots, and previous/next buttons.
 Focus the carousel for Left/Right and Home/End keys. Reduced-motion preferences
