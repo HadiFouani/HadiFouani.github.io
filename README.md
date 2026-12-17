@@ -115,7 +115,9 @@ Click a company card to replace the logo with its details; click again to restor
 the company mark. No visible toggle labels are shown. The native disclosure also works
 with Enter/Space and without JavaScript; Escape closes an open disclosure when
 JavaScript is enabled. Edit each `.experience-detail-copy` in `index.html` to expand
-the descriptions. Africell currently has only the role summary.
+the descriptions. Africell covers mobile-network KPI analysis, performance
+optimisation, and coverage/capacity evaluation, based on the supplied description.
+No numerical results or named software tools have been added to that card.
 The Devoteam disclosure covers the ongoing LexIA research: GraphRAG-based regulatory
 auditing, AI agent evaluation, and adaptive audit planning. Its contributions and
 results follow the supplied experience notes. It contains no attachments or resource
