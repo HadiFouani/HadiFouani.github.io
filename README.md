@@ -30,8 +30,9 @@ Edit content in `index.html`, theme tokens at the top of `style.css`, and intera
 in `script.js`. Navigation follows scrolling. The layout adapts to a compact top
 navigation on mobile and respects reduced-motion preferences.
 The sidebar arrow switches between the full sidebar and an icon rail on desktop;
-the choice is saved locally. On mobile the arrow hides or shows the navigation rows.
-Projects can be filtered by topic; native expandable details work without JavaScript. Scroll reveals,
+both desktop and mobile navigation start collapsed on each visit. On mobile the arrow
+hides or shows the navigation rows. All three projects are shown without filters; native
+expandable details work without JavaScript. Scroll reveals,
 reading progress, click ripples, and hover responses are progressive enhancements.
 The page uses one viewport-wide ambient gradient behind the content, avoiding seams
 at the content gutters. The overview has an animated name gradient and staggered
@@ -53,8 +54,8 @@ MPRI and Télécom Paris have a native `<details class="course-disclosure">` for
 `<a class="course-project-link" href="#project-id">Project name</a>` can follow the
 course name within that same list item.
 
-MPRI's Solving optimisation problems with search heuristics links to `#project-evolutionary`, and Télécom Paris's
-Formal verification links to `#project-tol`. MPRI also lists Reinforcement learning
+MPRI's Solving optimisation problems with search heuristics links to `#project-evolutionary`.
+MPRI also lists Reinforcement learning
 as an external course from the IASD – PSL Master's degree, linking to its official
 website using `.course-program-link`.
 Télécom Paris's Research and Innovation Project links to `#project-meme-understanding`.
@@ -82,7 +83,7 @@ in the page. The supplied CV was used for content, not copied to public assets.
 
 ## Content awaiting personal details
 
-- Meme understanding: ongoing; a TODO is included for details when the project is ready.
+- Meme understanding: ongoing; its card remains a brief in-progress entry.
 - Devoteam/LEXIA: AI Researcher Intern in the RESEARCH team, Future of Work axis.
 - Research interests: refine the current directions and questions to match your priorities.
 - Background: confirm current degree and employment status before changing the dates.
@@ -107,6 +108,21 @@ available through the native Books and Research articles disclosures.
 No author names or dates are displayed.
 The library includes the 40 entries supplied in the spreadsheet and the DeBERTaV3
 article: 21 books and 20 research articles.
+
+## Project details
+
+The evolutionary optimisation card uses the same contribution/findings layout as
+the experience disclosures. All projects use a stacked layout with a stable width.
+The summary stays at the top; a separate bottom collapse button is spaced away from
+resource links. Escape also closes an open project. Course links open the linked project. Its
+presentation is available at `assets/presentations/evolutionary-optimisation-slides.pdf`.
+The benchmark setup, heuristic observations, and PPO implementation follow the
+supplied slides. No performance gain is claimed for the learned controller.
+The ESIB–USJ face-recognition card uses the same layout, separating personal
+contributions from the team's attendance system. Its original project report is
+`assets/reports/usj-face-recognition-report.pdf`, alongside a link to the related
+Springer chapter. Classroom findings are stated without treating the library's
+published benchmark accuracy as a measured project result.
 
 ## Experience carousel
 

@@ -51,11 +51,8 @@ document.querySelectorAll(".cv-picker").forEach(picker => {
 
 const sidebarToggle = document.getElementById("sidebar-toggle");
 const mobileNavigation = window.matchMedia("(max-width: 700px)");
-let sidebarCollapsed = false;
-let mobileNavigationCollapsed = false;
-try {
-  sidebarCollapsed = localStorage.getItem("portfolio-sidebar-collapsed") === "true";
-} catch { /* The sidebar also works without persistent storage. */ }
+let sidebarCollapsed = true;
+let mobileNavigationCollapsed = true;
 
 function applySidebarState() {
   document.documentElement.classList.toggle("sidebar-collapsed", sidebarCollapsed);
@@ -73,11 +70,7 @@ if (sidebarToggle) {
   applySidebarState();
   sidebarToggle.addEventListener("click", () => {
     if (mobileNavigation.matches) mobileNavigationCollapsed = !mobileNavigationCollapsed;
-    else {
-      sidebarCollapsed = !sidebarCollapsed;
-      try { localStorage.setItem("portfolio-sidebar-collapsed", String(sidebarCollapsed)); }
-      catch { /* Keep the choice for the current page. */ }
-    }
+    else sidebarCollapsed = !sidebarCollapsed;
     applySidebarState();
     updateNavOffset();
     queueNavigationUpdate();
@@ -130,28 +123,32 @@ window.addEventListener("resize", () => { updateNavOffset(); queueNavigationUpda
 updateNavOffset();
 updateNavigation();
 
-const filters = document.querySelector(".project-filters");
-const projectCards = Array.from(document.querySelectorAll(".project-card"));
-function setProjectFilter(category) {
-  filters?.querySelectorAll("button").forEach(option => option.setAttribute("aria-pressed", String(option.dataset.filter === category)));
-  let visible = 0;
-  projectCards.forEach(card => {
-    card.hidden = category !== "all" && card.dataset.category !== category;
-    if (!card.hidden) visible++;
-  });
-  const status = document.getElementById("project-status");
-  if (status) status.textContent = `${visible} ${visible === 1 ? "project" : "projects"} shown`;
-  queueNavigationUpdate();
-}
-if (filters) {
-  filters.hidden = false;
-  filters.querySelectorAll("button").forEach(button => button.addEventListener("click", () => setProjectFilter(button.dataset.filter)));
-}
 document.querySelectorAll(".course-project-link").forEach(link => link.addEventListener("click", () => {
-  // Reveal a filtered-out project before the browser follows the course anchor.
   const target = document.querySelector(link.getAttribute("href"));
-  if (target?.hidden) setProjectFilter("all");
+  const detail = target?.querySelector(".project-detail");
+  if (detail) detail.open = true;
 }));
+
+// Resource links are independent of the summary and dedicated close control.
+document.querySelectorAll(".project-detail").forEach(detail => {
+  const summary = detail.querySelector("summary");
+  const close = detail.querySelector(".project-collapse");
+  const collapse = () => {
+    detail.open = false;
+    summary.focus({ preventScroll: true });
+    summary.scrollIntoView({ block: "nearest", behavior: "instant" });
+  };
+  if (close) {
+    close.hidden = false;
+    close.addEventListener("click", collapse);
+  }
+  detail.addEventListener("keydown", event => {
+    if (event.key === "Escape" && detail.open) {
+      event.preventDefault();
+      collapse();
+    }
+  });
+});
 
 const readingSection = document.getElementById("research");
 if (readingSection) {
@@ -340,7 +337,7 @@ reducedMotion.addEventListener("change", resetAllCardMotion);
 window.addEventListener("blur", resetAllCardMotion);
 
 // A soft response to clicks; keyboard activation keeps its native focus feedback.
-document.querySelectorAll(".button, .theme-option, .project-filters button").forEach(control => {
+document.querySelectorAll(".button, .theme-option").forEach(control => {
   control.addEventListener("click", event => {
     if (reducedMotion.matches || event.detail === 0) return;
     const bounds = control.getBoundingClientRect();
