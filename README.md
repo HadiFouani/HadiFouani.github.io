@@ -166,10 +166,8 @@ item 07, after Contact (06). Add future content inside its main section.
 
 The sidebar footer has a plain CV dropdown above the GitHub link, with English
 and French options on both pages. LinkedIn is shown only in Contact.
-Both are disabled until the intended PDFs are supplied.
-Save them as `assets/Hadi-Fouani-CV-EN.pdf` and `assets/Hadi-Fouani-CV-FR.pdf`.
-Replace each disabled `.cv-option` button with an anchor pointing to its PDF, keeping
-the language label and using `target="_blank"`, `rel="noopener noreferrer"`,
-`type="application/pdf"`, and the appropriate `hreflang`. Remove the unavailable
-screen-reader text once enabled. The languages appear inline without a surrounding
-card. The dropdown supports keyboard navigation and Escape to close.
+Both options link to the supplied PDFs at `assets/Hadi-Fouani-CV-EN.pdf` and
+`assets/Hadi-Fouani-CV-FR.pdf`, opening in a new tab. Replace those files to update
+the CVs. Each link has the corresponding language metadata and an accessible PDF
+label. The languages appear inline without a surrounding card. The dropdown
+supports keyboard navigation and Escape to close.
