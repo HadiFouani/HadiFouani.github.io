@@ -285,7 +285,41 @@
     <section class="content-section" id="projects" aria-labelledby="projects-title">
       <div class="section-heading"><p class="eyebrow">04 / THE PROJECT NOTEBOOK</p><h2 id="projects-title">Projects</h2></div>
       <div class="project-grid">
-        <article class="project-card project-card--featured" id="project-meme-understanding"><div class="card-top"><span>01 / PROJECT IN PROGRESS</span></div><h3>Meme understanding</h3><p>An ongoing project. Details will be added when the work is ready.</p><div class="tags"><span>In progress</span></div></article>
+        <article class="project-card" id="project-meme-understanding">
+          <details class="project-detail">
+            <summary>
+              <span class="card-top"><span>01 / MULTIMODAL LEARNING</span></span>
+              <h3>Meme understanding</h3>
+              <p>Studying hateful meme detection with vision-language models through OCR, example retrieval, and parameter-efficient fine-tuning.</p>
+              <span class="project-detail-action"><span class="project-action-open">Explore the project</span><span class="project-action-close">Collapse project</span></span>
+            </summary>
+            <div class="experience-detail-copy experience-detail-copy--report">
+              <div class="experience-detail-grid">
+                <div>
+                  <h5>Contributions</h5>
+                  <ul>
+                    <li>Unified 11 datasets into 200,291 entries, preserving source labels and splits.</li>
+                    <li>Built an OCR and retrieval pipeline to supply relevant examples and context.</li>
+                    <li>Implemented QLoRA fine-tuning and a reusable model-evaluation pipeline.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5>Evaluation &amp; findings</h5>
+                  <ul>
+                    <li>Initial experiments: retrieved examples improved hateful-class F1 by 15.52 points over random examples on 100 development memes.</li>
+                    <li>On a separate 200-meme validation holdout, QLoRA showed no clear improvement over the base model with retrieval.</li>
+                    <li>Next: compare additional vision-language models.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="tags experience-methods" aria-label="Methods and tools"><span>Vision-language models</span><span>OCR</span><span>Retrieval</span><span>QLoRA</span><span>Python</span><span>PyTorch</span><span>Hugging Face</span></div>
+              <div class="experience-links" aria-label="Meme understanding project resources">
+                <a class="experience-resource" href="https://github.com/HadiFouani/meme-understanding" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+              </div>
+            </div>
+            <button type="button" class="project-collapse" hidden>Collapse project <span aria-hidden="true">↑</span></button>
+          </details>
+        </article>
         <article class="project-card" id="project-evolutionary">
           <details class="project-detail">
             <summary>

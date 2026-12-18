@@ -111,6 +111,13 @@ article: 21 books and 20 research articles.
 
 ## Project details
 
+The meme-understanding card follows the same collapsed disclosure layout, with
+contributions, evaluation findings, method tags, and a GitHub repository link.
+Its concise, model-agnostic description follows the supplied project README.
+Initial development results and the separate validation holdout are distinguished;
+additional model comparisons are planned. All three project cards share the same
+color treatment.
+
 The evolutionary optimisation card uses the same contribution/findings layout as
 the experience disclosures. All projects use a stacked layout with a stable width.
 The summary stays at the top; a separate bottom collapse button is spaced away from

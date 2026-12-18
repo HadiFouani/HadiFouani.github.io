@@ -278,7 +278,6 @@ p { overflow-wrap: break-word; }
 .project-collapse:hover, .project-detail > summary:hover .project-detail-action { color: var(--mint); }
 .project-card .project-publication { margin: 20px 0 0; font-size: 12px; line-height: 1.8; }
 .project-publication cite { font-style: normal; }
-.project-card--featured { background: linear-gradient(135deg, var(--active), var(--surface)); }
 .project-note { font-size: 11px !important; font-style: italic; }
 details { margin: 18px 0; }
 summary { cursor: pointer; color: var(--accent); font-size: 13px; padding: 10px 0; }
@@ -322,7 +321,6 @@ details[open] > :not(summary) { animation: detail-enter 250ms ease-out; }
 .experience-slide, .project-card { position: relative; isolation: isolate; background: radial-gradient(500px circle at var(--pointer-x, 80%) var(--pointer-y, 10%), color-mix(in srgb, var(--accent) 13%, transparent), transparent 75%), var(--surface); box-shadow: 0 9px 30px var(--shadow); transition: opacity 650ms, transform 300ms cubic-bezier(.2,.7,.2,1), box-shadow 300ms, border-color 220ms; }
 .experience-slide::after, .project-card::after { content: ""; position: absolute; pointer-events: none; top: -1px; left: 24px; right: 24px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), var(--mint), transparent); opacity: .65; }
 .experience-slide:hover, .project-card:hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); box-shadow: 0 16px 38px color-mix(in srgb, var(--accent) 10%, transparent); }
-.project-card--featured { background: radial-gradient(500px circle at var(--pointer-x, 80%) var(--pointer-y, 10%), color-mix(in srgb, var(--mint) 10%, transparent), transparent 75%), linear-gradient(135deg, var(--active), var(--surface)); }
 .experience-slide.has-card-motion, .project-card.has-card-motion:not(.reveal-pending) { transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
 .project-card.has-card-motion:hover:not(.reveal-pending) { transform: perspective(900px) translateY(-3px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
 .reading-entry { transition: border-color 220ms, box-shadow 220ms; }
